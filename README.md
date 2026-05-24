@@ -1,4 +1,4 @@
-# FitLog v3
+# FitLog 
 
 Your Personal Health Companion — meal logging, workouts, progress charts, gamification, and social features in one Flask app.
 

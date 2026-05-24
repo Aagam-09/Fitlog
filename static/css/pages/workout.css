@@ -1,0 +1,14 @@
+/* FitLog — workout.css */
+
+.workout-page { max-width: 680px; }
+  .ex-item { background:var(--surface2); border-radius:9px; padding:0.85rem 1rem; margin-bottom:0.5rem; border:1px solid var(--border); }
+  .ex-name { font-weight:600; font-size:0.95rem; }
+  .ex-meta { font-size:0.78rem; color:var(--muted); margin-top:0.25rem; display:flex; flex-wrap:wrap; gap:0.4rem; align-items:center; }
+  .wm-item { display:flex; align-items:center; gap:0.5rem; padding:0.35rem 0; font-size:0.88rem; color:var(--muted); border-bottom:1px solid var(--border); }
+  .wm-item:last-child { border-bottom:none; }
+  .wm-dot { width:6px; height:6px; border-radius:50%; flex-shrink:0; }
+  .section-label-sm { font-size:0.72rem; font-weight:700; text-transform:uppercase; letter-spacing:0.1em; color:var(--muted); margin-bottom:0.5rem; margin-top:1.25rem; }
+  .status-banner { padding:1rem 1.25rem; border-radius:12px; margin-bottom:1.5rem; display:flex; align-items:center; gap:0.75rem; }
+  .status-banner.pending { background:rgba(255,169,77,0.08); border:1px solid rgba(255,169,77,0.25); }
+  .status-banner.done { background:rgba(0,229,160,0.08); border:1px solid rgba(0,229,160,0.25); }
+  .action-row { display:flex; gap:0.75rem; flex-wrap:wrap; margin-top:1.5rem; }

@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/pages/workout.css') }}">
+{% endblock %}
+{% block title %}FitLog — Today's Workout{% endblock %}
+{% block content %}
+
+<div class="workout-page">
+  <div class="flex-between mb-3" style="flex-wrap:wrap;gap:1rem;">
+    <div>
+      <h1 class="font-syne fw-800" style="font-size:1.7rem;letter-spacing:-0.5px;">Today's Workout</h1>
+      <p class="text-muted text-sm mt-1" id="workout-date"></p>
+    </div>
+    <a href="/dashboard" class="btn btn-secondary btn-sm">← Back to Dashboard</a>
+  </div>
+
+  <div id="workout-loading" class="loading-state"><div class="spinner"></div> Loading workout…</div>
+  <div id="workout-content" style="display:none;">
+
+    <div id="status-banner" class="status-banner pending">
+      <span id="status-icon">⏳</span>
+      <div>
+        <div id="status-title" style="font-weight:600;font-size:0.95rem;">Workout pending</div>
+        <div id="status-sub" class="text-xs text-muted">Complete this workout to earn XP and maintain your streak</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="flex-between mb-2">
+        <h2 class="font-syne fw-700" style="font-size:1.2rem;" id="workout-name">—</h2>
+        <span id="workout-badge" class="badge badge-orange">Pending</span>
+      </div>
+      <p class="text-muted text-sm" id="workout-notes" style="font-style:italic;margin-bottom:0;"></p>
+
+      <div class="section-label-sm" style="margin-top:1.25rem;">🔥 Warm-up</div>
+      <div id="warmup-list"></div>
+
+      <div class="section-label-sm">💪 Exercises</div>
+      <div id="exercise-list"></div>
+
+      <div class="section-label-sm">🧘 Cool-down</div>
+      <div id="cooldown-list"></div>
+
+      <div class="action-row">
+        <button class="btn btn-primary" id="done-btn" onclick="markDone()">✓ Mark as Done</button>
+        <button class="btn btn-secondary" id="regen-btn" onclick="regenerateWorkout()">↻ Generate New Workout</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/pages/workout.js') }}"></script>
+{% endblock %}

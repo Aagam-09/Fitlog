@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/pages/home.css') }}">
+{% endblock %}
+{% block title %}FitLog — Home{% endblock %}
+{% block content %}
+
+<!-- Hero -->
+<div class="hero">
+  <h1 id="hero-title">Welcome back, <span id="hero-name">there</span>!</h1>
+  <div class="hero-meta">
+    <span class="stat" id="hero-date">📅 Loading…</span>
+    <span class="stat text-accent" id="hero-streak">🔥 — day streak</span>
+  </div>
+</div>
+
+<!-- Level Bar -->
+<div class="level-card mb-3">
+  <div class="level-row">
+    <div class="level-circle" id="level-circle">?</div>
+    <div class="level-info">
+      <div class="flex-between mb-1">
+        <span class="level-title">Level <span id="level-num">—</span></span>
+        <span class="text-xs text-muted"><span id="level-xp">—</span> XP</span>
+      </div>
+      <div class="progress-wrap" style="height:6px;">
+        <div class="progress-bar xp" id="level-bar" style="width:0%"></div>
+      </div>
+      <div class="text-xs text-muted mt-1"><span id="level-next-xp">—</span> XP to next level</div>
+    </div>
+  </div>
+</div>
+
+<!-- Quick Stats -->
+<div class="quick-stats" id="quick-stats">
+  <div class="qs-card"><div class="qs-label">Today's Calories</div><div class="qs-value text-accent" id="qs-cals">—</div><div class="qs-sub" id="qs-cals-sub">of — target</div></div>
+  <div class="qs-card"><div class="qs-label">Meal Streak</div><div class="qs-value" id="qs-meal-streak">—</div><div class="qs-sub">days logged</div></div>
+  <div class="qs-card"><div class="qs-label">Workout Streak</div><div class="qs-value" id="qs-workout-streak">—</div><div class="qs-sub">days active</div></div>
+  <div class="qs-card"><div class="qs-label">Badges Earned</div><div class="qs-value" id="qs-badges">—</div><div class="qs-sub">achievements</div></div>
+</div>
+
+<!-- Feature Cards -->
+<div class="feature-grid">
+  <a href="/dashboard" class="feat-card">
+    <div class="feat-icon">🍽</div>
+    <div class="feat-title">Meal Dashboard</div>
+    <div class="feat-desc">Log meals, track daily calories, and monitor your nutrition intake.</div>
+    <div class="feat-badge"><span class="badge badge-green" id="feat-cal-badge">On track</span></div>
+  </a>
+  <a href="/plan-page" class="feat-card">
+    <div class="feat-icon">📅</div>
+    <div class="feat-title">Workout Plan</div>
+    <div class="feat-desc">Generate a personalized multi-week progressive training program.</div>
+    <div class="feat-badge" id="feat-plan-badge"></div>
+  </a>
+  <a href="/stats-page" class="feat-card">
+    <div class="feat-icon">📊</div>
+    <div class="feat-title">Statistics</div>
+    <div class="feat-desc">Visualize your calorie trends, workout history, and goal progress.</div>
+  </a>
+  <a href="/friends-page" class="feat-card">
+    <div class="feat-icon">👥</div>
+    <div class="feat-title">Friends</div>
+    <div class="feat-desc">Connect with friends, see their progress, and motivate each other.</div>
+    <div class="feat-badge" id="feat-friends-badge"></div>
+  </a>
+  <a href="/challenges-page" class="feat-card">
+    <div class="feat-icon">🏅</div>
+    <div class="feat-title">Challenges</div>
+    <div class="feat-desc">Join or create fitness challenges and compete on leaderboards.</div>
+  </a>
+  <a href="/community-page" class="feat-card">
+    <div class="feat-icon">🌐</div>
+    <div class="feat-title">Community</div>
+    <div class="feat-desc">Activity feed showing workouts, badges, and achievements from friends.</div>
+  </a>
+  <a href="/profile-page" class="feat-card">
+    <div class="feat-icon">⚙️</div>
+    <div class="feat-title">Profile & Achievements</div>
+    <div class="feat-desc">Update your metrics, view all badges, and configure reminders.</div>
+  </a>
+  <a href="/history-page" class="feat-card">
+    <div class="feat-icon">📆</div>
+    <div class="feat-title">History</div>
+    <div class="feat-desc">Browse past days, view logged meals, and workout completions.</div>
+  </a>
+  <a href="/chat-page" class="feat-card">
+    <div class="feat-icon">💬</div>
+    <div class="feat-title">Messages</div>
+    <div class="feat-desc">Chat with friends, share victories, and send friendly challenges.</div>
+    <div class="feat-badge" id="feat-msg-badge"></div>
+  </a>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/pages/home.js') }}"></script>
+{% endblock %}

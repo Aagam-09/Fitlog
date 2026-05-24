@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>{% block title %}FitLog{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+  {% block head %}{% endblock %}
+</head>
+<body>
+
+{% block nav %}
+<nav class="app-nav">
+  <a href="/home" class="nav-brand">Fit<span>Log</span></a>
+  <div class="nav-links">
+    <a href="/home" data-nav="home">🏠 Home</a>
+    <a href="/dashboard" data-nav="dashboard">📋 Dashboard</a>
+    <a href="/workout" data-nav="workout">🏋 Workout</a>
+    <a href="/plan-page" data-nav="plan">📅 Plan</a>
+    <a href="/stats-page" data-nav="stats">📊 Stats</a>
+    <a href="/friends-page" data-nav="friends">👥 Friends</a>
+    <a href="/challenges-page" data-nav="challenges">🏅 Challenges</a>
+    <a href="/community-page" data-nav="community">🌐 Community</a>
+    <a href="/profile-page" data-nav="profile">⚙️ Profile</a>
+  </div>
+  <div class="nav-right">
+    <a href="/chat-page" class="nav-badge" id="msg-badge" title="Messages">
+      💬<span class="count" id="msg-count" style="display:none">0</span>
+    </a>
+    <button class="theme-toggle" onclick="toggleTheme()" title="Toggle theme" id="theme-btn">🌙</button>
+    <button class="btn-logout" onclick="location.href='/api/logout'">Logout</button>
+  </div>
+</nav>
+{% endblock %}
+
+<div class="container page-content">
+  {% block content %}{% endblock %}
+</div>
+
+<div id="toast"></div>
+<div id="badge-popup">
+  <div class="bp-icon" id="bp-icon">🏆</div>
+  <div class="bp-title" id="bp-title">Badge Earned!</div>
+  <div class="bp-sub" id="bp-sub">You unlocked a new achievement</div>
+</div>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

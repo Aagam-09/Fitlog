@@ -1,0 +1,20 @@
+/* FitLog — plan.css */
+
+.plan-week { margin-bottom:2rem; }
+  .week-header { font-family:'Syne',sans-serif; font-weight:700; font-size:1rem; margin-bottom:0.75rem; display:flex; align-items:center; gap:0.75rem; }
+  .week-label { background:var(--accent-dim); color:var(--accent); padding:0.2rem 0.65rem; border-radius:6px; font-size:0.82rem; }
+  .week-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:0.75rem; }
+  .day-card { background:var(--surface2); border:1px solid var(--border); border-radius:10px; padding:1rem; cursor:pointer; transition:all .15s; }
+  .day-card:hover { border-color:var(--accent); }
+  .day-card.completed { border-color:var(--accent); background:var(--accent-dim); }
+  .day-card.rest { opacity:0.5; cursor:default; }
+  .day-label { font-weight:600; font-size:0.85rem; margin-bottom:0.3rem; }
+  .day-name { font-size:0.78rem; color:var(--muted); margin-bottom:0.5rem; }
+  .day-ex { font-size:0.78rem; color:var(--muted); }
+  .plan-stat { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:0.9rem 1.1rem; text-align:center; }
+  .plan-stat-val { font-family:'Syne',sans-serif; font-weight:800; font-size:1.4rem; color:var(--accent); }
+
+  /* Workout Detail Modal */
+  .ex-modal-item { background:var(--surface2); border:1px solid var(--border); border-radius:8px; padding:0.65rem 0.85rem; margin-bottom:0.4rem; }
+  .ex-modal-name { font-weight:600; font-size:0.88rem; }
+  .ex-modal-meta { font-size:0.76rem; color:var(--muted); margin-top:0.15rem; }

@@ -1,0 +1,25 @@
+/* FitLog — chat.css */
+
+.chat-layout { display:grid; grid-template-columns:260px 1fr; height:calc(100vh - 130px); gap:0; background:var(--surface); border:1px solid var(--border); border-radius:14px; overflow:hidden; }
+  .chat-sidebar { border-right:1px solid var(--border); overflow-y:auto; }
+  .chat-sidebar-header { padding:1rem; border-bottom:1px solid var(--border); font-family:'Syne',sans-serif; font-weight:700; font-size:0.9rem; }
+  .friend-item { display:flex; align-items:center; gap:0.75rem; padding:0.75rem 1rem; cursor:pointer; transition:background .15s; border-bottom:1px solid var(--border); }
+  .friend-item:hover { background:var(--surface2); }
+  .friend-item.active { background:var(--accent-dim); border-left:3px solid var(--accent); }
+  .friend-name { font-size:0.88rem; font-weight:600; }
+  .friend-preview { font-size:0.75rem; color:var(--muted); }
+  .chat-main { display:flex; flex-direction:column; }
+  .chat-header { padding:1rem 1.25rem; border-bottom:1px solid var(--border); display:flex; align-items:center; gap:0.75rem; }
+  .chat-header-name { font-family:'Syne',sans-serif; font-weight:700; }
+  .chat-messages { flex:1; overflow-y:auto; padding:1rem; display:flex; flex-direction:column; gap:0.5rem; }
+  .msg { max-width:70%; }
+  .msg.mine { align-self:flex-end; }
+  .msg.theirs { align-self:flex-start; }
+  .msg-bubble { padding:0.6rem 0.9rem; border-radius:12px; font-size:0.88rem; line-height:1.5; }
+  .msg.mine .msg-bubble { background:var(--accent); color:#0a0c0f; border-radius:12px 12px 3px 12px; }
+  .msg.theirs .msg-bubble { background:var(--surface2); border:1px solid var(--border); border-radius:12px 12px 12px 3px; }
+  .msg-time { font-size:0.7rem; color:var(--muted); margin-top:0.2rem; text-align:right; }
+  .msg.theirs .msg-time { text-align:left; }
+  .chat-input-wrap { padding:1rem; border-top:1px solid var(--border); display:flex; gap:0.6rem; }
+  .empty-chat { display:flex; flex-direction:column; align-items:center; justify-content:center; flex:1; color:var(--muted); }
+  @media(max-width:700px){.chat-layout{grid-template-columns:1fr;}.chat-sidebar{display:none;}}

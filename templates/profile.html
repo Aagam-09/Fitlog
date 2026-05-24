@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/pages/profile.css') }}">
+{% endblock %}
+{% block title %}FitLog — Profile{% endblock %}
+{% block content %}
+
+<h1 class="font-syne fw-800 mb-3" style="font-size:1.7rem;letter-spacing:-0.5px;">My Profile</h1>
+
+<div class="profile-grid">
+  <!-- LEFT: Settings -->
+  <div>
+    <div class="card mb-2">
+      <div id="save-banner" style="display:none;background:rgba(0,229,160,0.1);border:1px solid rgba(0,229,160,0.3);border-radius:8px;padding:.75rem 1rem;margin-bottom:1.25rem;color:var(--accent);font-size:.9rem;">✓ Profile saved!</div>
+      <div class="card-title">Account</div>
+      <div class="grid-2">
+        <div class="form-group"><label class="form-label">Full Name</label><input class="form-control" id="name"/></div>
+        <div class="form-group"><label class="form-label">Email</label><input class="form-control" id="email" disabled style="opacity:.5;cursor:not-allowed;"/></div>
+      </div>
+      <div class="card-title mt-3">Body Metrics</div>
+      <div class="grid-2">
+        <div class="form-group"><label class="form-label">Age</label><input class="form-control" type="number" id="age" min="10" max="120"/></div>
+        <div class="form-group"><label class="form-label">Gender</label>
+          <select class="form-control" id="gender"><option value="">Select…</option><option value="male">Male</option><option value="female">Female</option><option value="other">Other</option></select></div>
+        <div class="form-group"><label class="form-label">Weight (kg)</label><input class="form-control" type="number" id="weight" step="0.1"/></div>
+        <div class="form-group"><label class="form-label">Height (cm)</label><input class="form-control" type="number" id="height"/></div>
+      </div>
+      <div class="card-title mt-3">Goals & Activity</div>
+      <div class="form-group"><label class="form-label">Activity Level</label>
+        <select class="form-control" id="activity_level">
+          <option value="sedentary">Sedentary</option><option value="lightly_active">Lightly Active</option>
+          <option value="moderately_active">Moderately Active</option><option value="very_active">Very Active</option>
+          <option value="extra_active">Extra Active</option></select></div>
+      <div class="grid-2">
+        <div class="form-group"><label class="form-label">Goal</label>
+          <select class="form-control" id="goal"><option value="maintain">Maintenance</option><option value="loss">Weight Loss</option><option value="gain">Muscle Gain</option></select></div>
+        <div class="form-group"><label class="form-label">Target Weight (kg)</label><input class="form-control" type="number" id="target_weight" step="0.1"/></div>
+      </div>
+      <div class="card-title mt-3">Workout Preferences</div>
+      <div class="grid-2">
+        <div class="form-group"><label class="form-label">Location</label>
+          <select class="form-control" id="location"><option value="home">Home</option><option value="gym">Gym</option><option value="both">Both</option></select></div>
+        <div class="form-group"><label class="form-label">Duration</label>
+          <select class="form-control" id="duration"><option value="15">15 min</option><option value="30">30 min</option><option value="45">45 min</option><option value="60">60 min</option></select></div>
+      </div>
+      <div class="form-group"><label class="form-label">Equipment</label>
+        <div style="display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.4rem;" id="equip-checks">
+          <div class="checkbox-item"><input type="checkbox" id="eq-none" value="none"/><label for="eq-none">None</label></div>
+          <div class="checkbox-item"><input type="checkbox" id="eq-dumbbells" value="dumbbells"/><label for="eq-dumbbells">Dumbbells</label></div>
+          <div class="checkbox-item"><input type="checkbox" id="eq-bands" value="resistance_bands"/><label for="eq-bands">Bands</label></div>
+          <div class="checkbox-item"><input type="checkbox" id="eq-barbell" value="barbell"/><label for="eq-barbell">Barbell</label></div>
+          <div class="checkbox-item"><input type="checkbox" id="eq-pullup" value="pullup_bar"/><label for="eq-pullup">Pull-up Bar</label></div>
+        </div>
+      </div>
+      <div class="card-title mt-3">Appearance</div>
+      <div class="form-group"><label class="form-label">Theme</label>
+        <select class="form-control" id="theme_pref"><option value="dark">🌙 Dark</option><option value="light">☀️ Light</option></select></div>
+      <div style="display:flex;gap:.75rem;margin-top:1.25rem;">
+        <button class="btn btn-primary" onclick="saveProfile()">Save Changes</button>
+        <button class="btn btn-secondary" onclick="loadProfile()">Reset</button>
+      </div>
+    </div>
+
+    <!-- Reminders -->
+    <div class="card">
+      <div class="card-title">🔔 Reminders</div>
+      <div class="grid-2">
+        <div class="form-group"><label class="form-label">Meal Reminder Time</label><input class="form-control" type="time" id="rem-meal"/></div>
+        <div class="form-group"><label class="form-label">Workout Reminder Time</label><input class="form-control" type="time" id="rem-workout"/></div>
+      </div>
+      <div class="flex-center gap-2">
+        <input type="checkbox" id="rem-daily" style="accent-color:var(--accent);"/>
+        <label for="rem-daily" class="text-sm">Daily summary email at end of day</label>
+      </div>
+      <div class="mt-2">
+        <button class="btn btn-secondary btn-sm" onclick="saveReminders()">Save Reminders</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT: Achievements -->
+  <div>
+    <!-- Level Card -->
+    <div class="level-big mb-2">
+      <div class="text-xs" style="opacity:.7;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.25rem;">Your Level</div>
+      <div class="font-syne fw-800" style="font-size:2.5rem;line-height:1;" id="p-level">—</div>
+      <div style="font-size:.85rem;opacity:.8;" id="p-xp-text">— XP</div>
+      <div style="background:rgba(10,12,15,0.25);border-radius:999px;height:6px;margin-top:.75rem;overflow:hidden;">
+        <div id="p-xp-bar" style="height:100%;background:rgba(255,255,255,0.8);border-radius:999px;transition:width .6s;width:0%"></div>
+      </div>
+      <div style="font-size:.75rem;opacity:.7;margin-top:.3rem;" id="p-xp-next">— XP to level up</div>
+    </div>
+
+    <!-- Streaks -->
+    <div class="card mb-2">
+      <div class="card-title">🔥 Streaks</div>
+      <div class="streak-display">
+        <div class="streak-box">
+          <div class="streak-val" id="p-meal-streak">—</div>
+          <div class="streak-lbl">Meal Streak</div>
+          <div class="text-xs text-muted mt-1">Best: <span id="p-meal-max">—</span></div>
+        </div>
+        <div class="streak-box">
+          <div class="streak-val" id="p-workout-streak">—</div>
+          <div class="streak-lbl">Workout Streak</div>
+          <div class="text-xs text-muted mt-1">Best: <span id="p-workout-max">—</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Badges -->
+    <div class="card">
+      <div class="flex-between mb-2">
+        <div class="card-title" style="margin-bottom:0;">🏆 Achievements</div>
+        <span class="text-xs text-muted" id="p-badge-count">0 earned</span>
+      </div>
+      <div id="badge-grid" class="badge-grid"><div class="loading-state"><div class="spinner"></div></div></div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/pages/profile.js') }}"></script>
+{% endblock %}

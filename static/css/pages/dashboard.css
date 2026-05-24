@@ -1,0 +1,24 @@
+/* FitLog — dashboard.css */
+
+.dash-main { max-width: 780px; }
+  .meal-item { display:flex; align-items:center; padding:0.65rem 0; border-bottom:1px solid var(--border); animation:fadeIn 0.25s ease; }
+  .meal-item:last-child { border-bottom:none; }
+  .meal-desc { flex:1; font-size:0.9rem; padding-right:0.75rem; }
+  .meal-cal { font-family:'Syne',sans-serif; font-weight:700; font-size:0.9rem; color:var(--accent); white-space:nowrap; margin-right:0.75rem; }
+  .meal-cal.zero { color:var(--muted); }
+  .input-row { display:flex; gap:0.6rem; align-items:center; }
+  .input-actions { display:flex; gap:0.4rem; }
+  .icon-btn { width:38px; height:38px; border-radius:9px; background:var(--surface2); border:1px solid var(--border); display:flex; align-items:center; justify-content:center; cursor:pointer; font-size:1rem; color:var(--muted); transition:all 0.15s; flex-shrink:0; }
+  .icon-btn:hover { border-color:var(--accent); color:var(--accent); }
+  .icon-btn.active { background:rgba(255,71,87,0.15); border-color:var(--danger); color:var(--danger); animation:ikpulse 1s infinite; }
+  @keyframes ikpulse { 0%,100%{opacity:1} 50%{opacity:0.6} }
+  .img-disclaimer { font-size:0.75rem; color:var(--muted); margin-top:0.4rem; font-style:italic; }
+  #mic-status { font-size:0.82rem; color:var(--accent); margin-top:0.4rem; display:none; }
+  #img-preview { display:none; border-radius:8px; max-height:100px; margin-top:0.5rem; object-fit:cover; }
+  #img-analyzing { display:none; }
+  .workout-summary-card { display:flex; align-items:center; gap:1rem; flex-wrap:wrap; }
+  .wsc-icon { font-size:2rem; flex-shrink:0; }
+  .wsc-info { flex:1; min-width:160px; }
+  .wsc-name { font-family:'Syne',sans-serif; font-weight:700; font-size:1rem; margin-bottom:0.2rem; }
+  .wsc-meta { font-size:0.82rem; color:var(--muted); }
+  .wsc-actions { display:flex; gap:0.5rem; flex-wrap:wrap; }

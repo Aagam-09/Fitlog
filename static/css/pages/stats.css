@@ -1,0 +1,17 @@
+/* FitLog — stats.css */
+
+.stats-grid { display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; margin-bottom:1.5rem; }
+  .chart-card { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:1.5rem; }
+  .chart-title { font-family:'Syne',sans-serif; font-weight:700; font-size:0.9rem; margin-bottom:1.25rem; display:flex; align-items:center; gap:0.5rem; }
+  .chart-wrap { position:relative; height:220px; }
+  .goal-ring { display:flex; flex-direction:column; align-items:center; justify-content:center; padding:1rem 0; }
+  .ring-wrap { position:relative; width:150px; height:150px; }
+  .ring-wrap canvas { position:absolute; top:0; left:0; }
+  .ring-center { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+  .ring-pct { font-family:'Syne',sans-serif; font-weight:800; font-size:1.8rem; color:var(--accent); }
+  .ring-label { font-size:0.78rem; color:var(--muted); }
+  .summary-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:1rem; margin-bottom:1.5rem; }
+  .sum-card { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:1rem; text-align:center; }
+  .sum-val { font-family:'Syne',sans-serif; font-weight:800; font-size:1.4rem; color:var(--accent); }
+  .sum-lbl { font-size:0.75rem; color:var(--muted); text-transform:uppercase; letter-spacing:.08em; }
+  @media(max-width:800px){.stats-grid{grid-template-columns:1fr;}.summary-grid{grid-template-columns:1fr 1fr;}}

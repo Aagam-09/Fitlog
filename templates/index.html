@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FitLog – Your Personal Health Companion</title>
+  <meta name="description" content="FitLog helps you log meals, crush workouts, earn badges, and track real progress — all in one beautifully designed app."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}"/>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/index.css') }}"/>
+</head>
+<body>
+
+<!-- ── NAV ─────────────────────────────────────────────────────────────── -->
+<nav class="lp-nav" id="lp-nav">
+  <div class="lp-nav-inner">
+    <a href="/" class="lp-brand">Fit<span>Log</span></a>
+    <div class="lp-nav-links">
+      <a href="#features">Features</a>
+      <a href="#how-it-works">How it works</a>
+      <a href="#testimonials">Stories</a>
+    </div>
+    <div class="lp-nav-right">
+      <button class="theme-toggle" onclick="toggleTheme()" id="theme-btn" title="Toggle theme">🌙</button>
+      <a href="/login" class="btn btn-ghost-outline">Log in</a>
+      <a href="/register" class="btn btn-primary-lp">Get started</a>
+    </div>
+    <button class="lp-hamburger" onclick="toggleMobileMenu()" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="lp-mobile-menu" id="mobile-menu">
+    <a href="#features" onclick="closeMobileMenu()">Features</a>
+    <a href="#how-it-works" onclick="closeMobileMenu()">How it works</a>
+    <a href="#testimonials" onclick="closeMobileMenu()">Stories</a>
+    <a href="/login" class="mobile-login">Log in</a>
+    <a href="/register" class="mobile-signup">Get started free</a>
+  </div>
+</nav>
+
+<!-- ── HERO ─────────────────────────────────────────────────────────────── -->
+<section class="hero-section" id="hero">
+  <div class="hero-bg">
+    <div class="hero-orb hero-orb-1"></div>
+    <div class="hero-orb hero-orb-2"></div>
+    <div class="hero-orb hero-orb-3"></div>
+    <div class="hero-grid"></div>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-badge reveal">
+      <span class="hero-badge-dot"></span>
+      <span>Now with voice & image meal logging</span>
+    </div>
+
+    <h1 class="hero-title reveal reveal-delay-1">
+      Your health journey,<br/>
+      <span class="hero-title-accent">finally enjoyable.</span>
+    </h1>
+
+    <p class="hero-subtitle reveal reveal-delay-2">
+      FitLog combines smart meal tracking, personalized workouts, and gamified 
+      progress to turn healthy habits into something you actually look forward to.
+    </p>
+
+    <div class="hero-cta reveal reveal-delay-3">
+      <a href="/register" class="btn btn-primary-lp btn-xl">
+        Start for free
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M8 3l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a href="/login" class="btn btn-ghost-outline btn-xl">Sign in</a>
+    </div>
+
+    <div class="hero-social-proof reveal reveal-delay-4">
+      <div class="avatar-stack">
+        <div class="avatar-item" style="background:#00e5a0">A</div>
+        <div class="avatar-item" style="background:#4d9fff">J</div>
+        <div class="avatar-item" style="background:#ff6b47">M</div>
+        <div class="avatar-item" style="background:#a855f7">S</div>
+      </div>
+      <span>Join <strong>2,400+</strong> people tracking their goals</span>
+    </div>
+  </div>
+
+  <!-- Dashboard Mockup -->
+  <div class="hero-mockup reveal reveal-delay-2">
+    <div class="mockup-window">
+      <div class="mockup-bar">
+        <span class="mockup-dot red"></span>
+        <span class="mockup-dot yellow"></span>
+        <span class="mockup-dot green"></span>
+        <span class="mockup-url">fitlog.app/dashboard</span>
+      </div>
+      <div class="mockup-content">
+        <div class="mockup-nav-strip">
+          <span class="mnav-brand">Fit<em>Log</em></span>
+          <div class="mnav-links">
+            <span class="mnav-link active">🍽 Dashboard</span>
+            <span class="mnav-link">📊 Stats</span>
+            <span class="mnav-link">👥 Friends</span>
+          </div>
+        </div>
+        <div class="mockup-body">
+          <div class="mock-greeting">
+            <div>
+              <div class="mock-label">Good morning, Alex 👋</div>
+              <div class="mock-sub">Saturday • 🔥 12 day streak</div>
+            </div>
+            <div class="mock-level">Lvl <strong>7</strong></div>
+          </div>
+          <div class="mock-stats-row">
+            <div class="mock-stat-card">
+              <div class="msc-label">Calories</div>
+              <div class="msc-val accent">1,420</div>
+              <div class="msc-sub">of 2,100</div>
+            </div>
+            <div class="mock-stat-card">
+              <div class="msc-label">Meal Streak</div>
+              <div class="msc-val">12</div>
+              <div class="msc-sub">days logged</div>
+            </div>
+            <div class="mock-stat-card">
+              <div class="msc-label">Badges</div>
+              <div class="msc-val blue">8</div>
+              <div class="msc-sub">earned</div>
+            </div>
+          </div>
+          <div class="mock-progress-block">
+            <div class="mock-prog-label">
+              <span>Daily Calorie Goal</span>
+              <span class="accent-text">68%</span>
+            </div>
+            <div class="mock-prog-track">
+              <div class="mock-prog-fill" style="width:68%"></div>
+            </div>
+          </div>
+          <div class="mock-workout-block">
+            <div class="mwb-header">Today's Workout</div>
+            <div class="mwb-row"><span>💪 Push-Ups</span><span class="mwb-sets">3×15</span></div>
+            <div class="mwb-row"><span>🏃 High Knees</span><span class="mwb-sets">20 min</span></div>
+            <div class="mwb-row"><span>🧘 Plank</span><span class="mwb-sets">3×45s</span></div>
+            <button class="mock-btn-complete">Mark Complete ✓</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-scroll-hint">
+    <div class="scroll-line"></div>
+    <span>Scroll to explore</span>
+  </div>
+</section>
+
+<!-- ── STATS BAR ─────────────────────────────────────────────────────────── -->
+<section class="stats-bar">
+  <div class="stats-bar-inner">
+    <div class="stat-pill reveal">
+      <span class="stat-pill-num">2,400+</span>
+      <span class="stat-pill-label">Active users</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-pill reveal reveal-delay-1">
+      <span class="stat-pill-num">840K+</span>
+      <span class="stat-pill-label">Meals logged</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-pill reveal reveal-delay-2">
+      <span class="stat-pill-num">96K+</span>
+      <span class="stat-pill-label">Workouts completed</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-pill reveal reveal-delay-3">
+      <span class="stat-pill-num">4.8★</span>
+      <span class="stat-pill-label">Average rating</span>
+    </div>
+  </div>
+</section>
+
+<!-- ── FEATURES ───────────────────────────────────────────────────────────── -->
+<section class="features-section" id="features">
+  <div class="section-container">
+    <div class="section-header reveal">
+      <div class="section-label">Everything you need</div>
+      <h2 class="section-title">Powerful features,<br/>beautifully simple</h2>
+      <p class="section-desc">Every tool you need to build lasting healthy habits — no gym membership or nutrition degree required.</p>
+    </div>
+
+    <div class="features-grid">
+      <div class="feat-card-lp reveal">
+        <div class="feat-icon-wrap" style="--icon-color: #00e5a0;">🍽</div>
+        <h3>Smart Meal Logging</h3>
+        <p>Log meals by typing, speaking, or snapping a photo. AI estimates calories and macros instantly so you spend seconds, not minutes.</p>
+        <div class="feat-tags">
+          <span class="feat-tag">Voice input</span>
+          <span class="feat-tag">Photo AI</span>
+          <span class="feat-tag">Auto-estimate</span>
+        </div>
+      </div>
+
+      <div class="feat-card-lp reveal reveal-delay-1">
+        <div class="feat-icon-wrap" style="--icon-color: #4d9fff;">💪</div>
+        <h3>Personalized Workouts</h3>
+        <p>Get a multi-week progressive training plan tailored to your goals, fitness level, and available equipment — no gym needed.</p>
+        <div class="feat-tags">
+          <span class="feat-tag">AI-generated</span>
+          <span class="feat-tag">Progressive</span>
+          <span class="feat-tag">Bodyweight</span>
+        </div>
+      </div>
+
+      <div class="feat-card-lp reveal reveal-delay-2">
+        <div class="feat-icon-wrap" style="--icon-color: #a855f7;">📊</div>
+        <h3>Visual Progress Charts</h3>
+        <p>Beautiful, interactive charts show your calorie trends, workout frequency, weight progress, and goal completion over time.</p>
+        <div class="feat-tags">
+          <span class="feat-tag">Calorie trends</span>
+          <span class="feat-tag">Weight tracking</span>
+          <span class="feat-tag">Goal progress</span>
+        </div>
+      </div>
+
+      <div class="feat-card-lp reveal">
+        <div class="feat-icon-wrap" style="--icon-color: #ffa94d;">🏆</div>
+        <h3>Gamification & Badges</h3>
+        <p>Earn XP, level up, and unlock badges for hitting streaks, smashing goals, and logging consistently. Staying healthy has never been this fun.</p>
+        <div class="feat-tags">
+          <span class="feat-tag">XP system</span>
+          <span class="feat-tag">Level-ups</span>
+          <span class="feat-tag">Streak rewards</span>
+        </div>
+      </div>
+
+      <div class="feat-card-lp reveal reveal-delay-1">
+        <div class="feat-icon-wrap" style="--icon-color: #ff6b47;">👥</div>
+        <h3>Social & Challenges</h3>
+        <p>Add friends, join community challenges, and share your wins on the activity feed. Accountability is the best motivation.</p>
+        <div class="feat-tags">
+          <span class="feat-tag">Friend feed</span>
+          <span class="feat-tag">Challenges</span>
+          <span class="feat-tag">Leaderboards</span>
+        </div>
+      </div>
+
+      <div class="feat-card-lp reveal reveal-delay-2">
+        <div class="feat-icon-wrap" style="--icon-color: #00c896;">🔔</div>
+        <h3>Smart Notifications</h3>
+        <p>Gentle reminders to log meals and workouts, celebrate streak milestones, and nudge you when your friends are on a roll.</p>
+        <div class="feat-tags">
+          <span class="feat-tag">Meal reminders</span>
+          <span class="feat-tag">Streak alerts</span>
+          <span class="feat-tag">Friend updates</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── HOW IT WORKS ────────────────────────────────────────────────────────── -->
+<section class="how-section" id="how-it-works">
+  <div class="section-container">
+    <div class="section-header reveal">
+      <div class="section-label">Simple process</div>
+      <h2 class="section-title">Up and running<br/>in minutes</h2>
+    </div>
+
+    <div class="steps-track">
+      <div class="steps-line"></div>
+
+      <div class="step reveal">
+        <div class="step-num">01</div>
+        <div class="step-body">
+          <div class="step-icon">🎯</div>
+          <h3>Set your goals</h3>
+          <p>Tell FitLog your age, weight, height, activity level, and what you want to achieve — lose weight, build muscle, or simply feel better.</p>
+        </div>
+      </div>
+
+      <div class="step reveal reveal-delay-1">
+        <div class="step-num">02</div>
+        <div class="step-body">
+          <div class="step-icon">🍽</div>
+          <h3>Log your meals</h3>
+          <p>Type what you ate, say it out loud, or snap a photo. FitLog handles calorie math automatically so tracking takes seconds, not minutes.</p>
+        </div>
+      </div>
+
+      <div class="step reveal reveal-delay-2">
+        <div class="step-num">03</div>
+        <div class="step-body">
+          <div class="step-icon">📅</div>
+          <h3>Follow your plan</h3>
+          <p>Get a personalized workout plan and check off sessions as you complete them. Plans adapt over time to keep challenging you.</p>
+        </div>
+      </div>
+
+      <div class="step reveal reveal-delay-3">
+        <div class="step-num">04</div>
+        <div class="step-body">
+          <div class="step-icon">🏆</div>
+          <h3>Earn rewards</h3>
+          <p>Hit streaks, unlock badges, level up your profile, and compete with friends. Consistency gets celebrated every step of the way.</p>
+        </div>
+      </div>
+
+      <div class="step reveal reveal-delay-4">
+        <div class="step-num">05</div>
+        <div class="step-body">
+          <div class="step-icon">📊</div>
+          <h3>See your progress</h3>
+          <p>Review weekly stats, spot trends in your data, and watch the charts move in the right direction. Your effort, visualized.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── TESTIMONIALS ────────────────────────────────────────────────────────── -->
+<section class="testimonials-section" id="testimonials">
+  <div class="section-container">
+    <div class="section-header reveal">
+      <div class="section-label">Real stories</div>
+      <h2 class="section-title">People love FitLog</h2>
+    </div>
+
+    <div class="testimonials-grid">
+      <div class="testi-card reveal">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-quote">"I tried every fitness app out there. FitLog is the first one I actually stuck with past two weeks. The badge system is weirdly addicting."</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:#00e5a0">A</div>
+          <div>
+            <div class="testi-name">Alex M.</div>
+            <div class="testi-meta">Lost 12 lbs in 3 months</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card reveal reveal-delay-1">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-quote">"The voice logging is a game changer. I just say 'two eggs, toast, black coffee' while I'm cooking and it handles the rest. Couldn't be easier."</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:#4d9fff">J</div>
+          <div>
+            <div class="testi-name">Jordan K.</div>
+            <div class="testi-meta">94-day logging streak</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card reveal reveal-delay-2">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-quote">"My friend and I started a 30-day challenge together. The friendly competition pushed me harder than any gym buddy ever did."</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:#a855f7">M</div>
+          <div>
+            <div class="testi-name">Maya R.</div>
+            <div class="testi-meta">Completed 5 challenges</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA ────────────────────────────────────────────────────────────────── -->
+<section class="cta-section">
+  <div class="cta-orb-1"></div>
+  <div class="cta-orb-2"></div>
+  <div class="section-container cta-inner">
+    <div class="reveal">
+      <div class="section-label">Free forever</div>
+      <h2 class="cta-title">Start your streak today.</h2>
+      <p class="cta-desc">No credit card. No subscription. Just you, your goals, and a little daily consistency.</p>
+      <div class="cta-btns">
+        <a href="/register" class="btn btn-primary-lp btn-xl">Create free account</a>
+        <a href="/login" class="btn btn-ghost-outline btn-xl">I already have one →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ─────────────────────────────────────────────────────────────── -->
+<footer class="lp-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="footer-logo">Fit<span>Log</span></div>
+      <p>Your personal health companion. Built with ❤️ to make healthy habits enjoyable.</p>
+      <div class="footer-socials">
+        <a href="#" class="social-icon" aria-label="Twitter">𝕏</a>
+        <a href="#" class="social-icon" aria-label="Instagram">◎</a>
+        <a href="#" class="social-icon" aria-label="GitHub">⌗</a>
+      </div>
+    </div>
+    <div class="footer-links">
+      <div class="footer-col">
+        <div class="footer-col-title">Product</div>
+        <a href="#features">Features</a>
+        <a href="#how-it-works">How it works</a>
+        <a href="/register">Sign up</a>
+        <a href="/login">Log in</a>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Company</div>
+        <a href="#">About</a>
+        <a href="#">Blog</a>
+        <a href="#">Contact</a>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Legal</div>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Cookie Policy</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 FitLog. All rights reserved.</span>
+    <button class="theme-toggle-footer" onclick="toggleTheme()" id="theme-btn-footer" title="Toggle theme">🌙 Toggle theme</button>
+  </div>
+</footer>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+<script src="{{ url_for('static', filename='js/index.js') }}"></script>
+</body>
+</html>

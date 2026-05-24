@@ -1,0 +1,44 @@
+/* FitLog — home.css */
+
+.hero { margin-bottom: 2rem; }
+  .hero h1 { font-family:'Syne',sans-serif; font-weight:800; font-size:2rem; letter-spacing:-0.5px; line-height:1.2; }
+  .hero h1 span { color:var(--accent); }
+  .hero-meta { color:var(--muted); font-size:0.9rem; margin-top:0.4rem; display:flex; gap:1.5rem; flex-wrap:wrap; }
+  .hero-meta .stat { display:flex; align-items:center; gap:0.4rem; }
+
+  .quick-stats { display:grid; grid-template-columns:repeat(4,1fr); gap:1rem; margin-bottom:1.5rem; }
+  .qs-card { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:1.1rem 1.25rem; }
+  .qs-label { font-size:0.75rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:var(--muted); margin-bottom:0.3rem; }
+  .qs-value { font-family:'Syne',sans-serif; font-weight:800; font-size:1.6rem; line-height:1; }
+  .qs-sub { font-size:0.78rem; color:var(--muted); margin-top:0.2rem; }
+
+  .feature-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; }
+  .feat-card {
+    background:var(--surface); border:1px solid var(--border); border-radius:14px;
+    padding:1.5rem; cursor:pointer; text-decoration:none; color:var(--text);
+    transition:all 0.2s; display:block;
+  }
+  .feat-card:hover { border-color:var(--accent); transform:translateY(-2px); box-shadow:var(--shadow); }
+  .feat-icon { font-size:1.8rem; margin-bottom:0.75rem; }
+  .feat-title { font-family:'Syne',sans-serif; font-weight:700; font-size:1rem; margin-bottom:0.3rem; }
+  .feat-desc { font-size:0.83rem; color:var(--muted); line-height:1.5; }
+  .feat-badge { margin-top:0.75rem; }
+
+  .level-card { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:1.25rem; margin-bottom:1.5rem; }
+  .level-row { display:flex; align-items:center; gap:1rem; }
+  .level-circle {
+    width:56px; height:56px; border-radius:50%;
+    background:linear-gradient(135deg,var(--accent),var(--accent3));
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Syne',sans-serif; font-weight:800; font-size:1.1rem; color:#0a0c0f; flex-shrink:0;
+  }
+  .level-info { flex:1; }
+  .level-title { font-family:'Syne',sans-serif; font-weight:700; font-size:1rem; }
+  .level-sub { font-size:0.82rem; color:var(--muted); margin-bottom:0.4rem; }
+
+  .streak-row { display:flex; gap:1.5rem; flex-wrap:wrap; margin-top:0.5rem; }
+  .streak-item { display:flex; align-items:center; gap:0.4rem; font-size:0.85rem; }
+  .streak-fire { font-size:1.1rem; }
+
+  @media(max-width:900px) { .quick-stats { grid-template-columns:1fr 1fr; } .feature-grid { grid-template-columns:1fr 1fr; } }
+  @media(max-width:600px) { .feature-grid { grid-template-columns:1fr; } .quick-stats { grid-template-columns:1fr 1fr; } }

@@ -1,0 +1,11 @@
+/* FitLog — community.css */
+
+.feed-item { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:1rem 1.25rem; margin-bottom:0.75rem; display:flex; align-items:flex-start; gap:0.9rem; animation:fadeIn .3s ease; }
+  .feed-body { flex:1; min-width:0; }
+  .feed-header { font-size:0.9rem; margin-bottom:0.2rem; }
+  .feed-header strong { font-weight:600; }
+  .feed-time { font-size:0.78rem; color:var(--muted); }
+  .feed-type-icon { font-size:1.4rem; }
+  .activity-icons { display:flex; gap:0.5rem; margin-bottom:1rem; flex-wrap:wrap; }
+  .act-btn { padding:0.35rem 0.75rem; border-radius:7px; background:var(--surface2); border:1px solid var(--border); font-size:0.82rem; cursor:pointer; color:var(--muted); transition:all .15s; }
+  .act-btn.active { border-color:var(--accent); color:var(--accent); background:var(--accent-dim); }

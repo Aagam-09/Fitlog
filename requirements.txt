@@ -1,0 +1,9 @@
+Flask>=3.0.0
+Werkzeug>=3.0.0
+python-dotenv>=1.0.0
+
+# Optional – uncomment as needed:
+# Flask-Mail>=0.9.1          # Email reminders
+# APScheduler>=3.10.0        # Scheduled tasks
+# gunicorn>=21.2.0            # Production WSGI server
+# psycopg2-binary>=2.9.9      # PostgreSQL driver

@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/pages/dashboard.css') }}">
+{% endblock %}
+{% block title %}FitLog — Dashboard{% endblock %}
+{% block content %}
+
+<div class="flex-between mb-3" style="flex-wrap:wrap;gap:1rem;">
+  <div>
+    <h1 class="font-syne fw-800" style="font-size:1.7rem;letter-spacing:-0.5px;">Meal Dashboard</h1>
+    <p class="text-muted text-sm mt-1" id="date-label"></p>
+  </div>
+  <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:0.75rem 1.25rem;text-align:center;">
+    <div class="text-xs text-muted" style="letter-spacing:0.08em;text-transform:uppercase;">Daily Target</div>
+    <div class="font-syne fw-800 text-accent" style="font-size:1.4rem;" id="cal-target">—</div>
+    <div class="text-xs text-muted">kcal</div>
+  </div>
+</div>
+
+<div class="dash-main">
+  <div class="card mb-2">
+    <div class="card-title">🍽 Log a Meal</div>
+    <div class="input-row">
+      <input class="form-control" type="text" id="meal-input" placeholder="e.g. dal chawal 480 cal, masala dosa 350 kcal…" style="flex:1;"/>
+      <div class="input-actions">
+        <div class="icon-btn" id="mic-btn" onclick="toggleVoice()" title="Voice input">🎤</div>
+        <div class="icon-btn" onclick="document.getElementById('img-input').click()" title="Photo recognition">📷</div>
+      </div>
+      <button class="btn btn-primary" onclick="logMeal()" id="log-btn">Log</button>
+    </div>
+    <input type="file" id="img-input" accept="image/*" style="display:none" onchange="handleImageUpload(event)"/>
+    <img id="img-preview"/>
+    <div id="img-analyzing" class="text-xs text-muted mt-1">🔍 Analyzing image…</div>
+    <div id="mic-status">🎙️ Listening…</div>
+    <p class="img-disclaimer">📷 Photo mode uses AI for calorie estimation. <span id="mic-support-msg"></span></p>
+  </div>
+
+  <div class="card mb-2">
+    <div class="flex-between mb-2">
+      <div class="card-title" style="margin-bottom:0;">📊 Today's Calories</div>
+      <span id="cal-badge" class="badge badge-blue">Loading…</span>
+    </div>
+    <div style="font-size:2rem;font-family:'Syne',sans-serif;font-weight:800;margin-bottom:0.3rem;">
+      <span id="cal-consumed">0</span>
+      <span class="text-muted" style="font-size:1rem;font-weight:400;"> / </span>
+      <span class="text-muted" style="font-size:1.1rem;font-weight:500;" id="cal-target-sm">—</span>
+      <span class="text-muted" style="font-size:0.8rem;"> kcal</span>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-bar" id="progress-bar" style="width:0%"></div>
+    </div>
+    <div class="flex-between mt-1">
+      <span class="text-xs text-muted" id="remaining-text">—</span>
+      <span class="text-xs text-muted" id="pct-text">0%</span>
+    </div>
+  </div>
+
+  <div class="card mb-2">
+    <div class="flex-between mb-2">
+      <div class="card-title" style="margin-bottom:0;">💪 Today's Workout</div>
+      <span id="workout-status-badge" class="badge badge-orange">Loading…</span>
+    </div>
+    <div id="workout-summary-loading" class="loading-state"><div class="spinner"></div> Loading…</div>
+    <div id="workout-summary" style="display:none;">
+      <div class="workout-summary-card">
+        <div class="wsc-icon">🏋</div>
+        <div class="wsc-info">
+          <div class="wsc-name" id="wsc-name">—</div>
+          <div class="wsc-meta" id="wsc-meta">—</div>
+        </div>
+        <div class="wsc-actions">
+          <a href="/workout" class="btn btn-primary btn-sm">View Full Workout →</a>
+          <button class="btn btn-secondary btn-sm" id="quick-done-btn" onclick="quickMarkDone()">✓ Done</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="flex-between mb-2">
+      <div class="card-title" style="margin-bottom:0;">🗒 Today's Meals</div>
+      <span class="text-xs text-muted" id="meal-count">0 entries</span>
+    </div>
+    <div id="meals-list"><div class="loading-state"><div class="spinner"></div> Loading…</div></div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/pages/dashboard.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,18 @@
+/* FitLog — history.css */
+
+.day-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 10px; padding: 1rem 1.2rem;
+    margin-bottom: 0.75rem; cursor: pointer;
+    transition: border-color 0.15s, transform 0.1s;
+  }
+  .day-card:hover { border-color: var(--accent); transform: translateX(2px); }
+  .day-card.active { border-color: var(--accent); background: rgba(0,229,160,0.04); }
+  .day-date { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.95rem; }
+  .day-meta { font-size: 0.82rem; color: var(--muted); margin-top: 0.25rem; }
+  .detail-meal { display:flex; justify-content:space-between; padding:0.5rem 0; border-bottom:1px solid var(--border); font-size:0.88rem; }
+  .detail-meal:last-child { border-bottom: none; }
+  .detail-cal { font-family:'Syne',sans-serif; font-weight:700; color:var(--accent); }
+  .ex-item { background:var(--surface2); border-radius:7px; padding:0.6rem 0.75rem; margin-bottom:0.4rem; font-size:0.85rem; border:1px solid var(--border); }
+  .wm-item { font-size:0.83rem; color:var(--muted); padding:0.2rem 0; }
+  @media(max-width:700px) { .history-grid { grid-template-columns: 1fr !important; } }

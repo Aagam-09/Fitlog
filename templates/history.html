@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/pages/history.css') }}">
+{% endblock %}
+{% block title %}FitLog — History{% endblock %}
+
+{% block content %}
+<div>
+  <h1 class="font-syne fw-800 mb-1" style="font-size:1.6rem; letter-spacing:-0.5px;">History</h1>
+  <p class="text-muted text-sm mb-3">Your last 30 days of meals and workouts.</p>
+
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; align-items:start;">
+    <!-- History List -->
+    <div>
+      <div id="history-loading" class="loading-state"><div class="spinner"></div> Loading history…</div>
+      <div id="history-list"></div>
+    </div>
+    <!-- Detail Panel -->
+    <div id="detail-panel" style="display:none;">
+      <div class="card">
+        <div class="flex-between mb-2">
+          <div class="card-title" style="margin-bottom:0;" id="detail-date">—</div>
+          <button onclick="closeDetail()" style="background:none;border:none;cursor:pointer;color:var(--muted);font-size:1.2rem;">✕</button>
+        </div>
+        <div id="detail-content"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/pages/history.js') }}"></script>
+{% endblock %}

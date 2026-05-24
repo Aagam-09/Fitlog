@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/pages/challenges.css') }}">
+{% endblock %}
+{% block title %}FitLog — Challenges{% endblock %}
+{% block content %}
+
+<div class="flex-between mb-3">
+  <div>
+    <h1 class="font-syne fw-800 mb-1" style="font-size:1.7rem;letter-spacing:-0.5px;">Challenges</h1>
+    <p class="text-muted text-sm">Compete with friends in fitness challenges.</p>
+  </div>
+  <button class="btn btn-primary" onclick="showCreateModal()">+ Create Challenge</button>
+</div>
+
+<div style="display:grid;grid-template-columns:1fr 320px;gap:1.5rem;align-items:start;">
+  <div>
+    <div id="challenges-list"><div class="loading-state"><div class="spinner"></div> Loading…</div></div>
+  </div>
+  <div id="lb-panel" style="display:none;">
+    <div class="card">
+      <div class="flex-between mb-2">
+        <div class="card-title" style="margin-bottom:0;">🏆 Leaderboard</div>
+        <button class="btn btn-ghost btn-sm" onclick="document.getElementById('lb-panel').style.display='none'">✕</button>
+      </div>
+      <div id="lb-name" class="font-syne fw-700 mb-2" style="font-size:.95rem;"></div>
+      <div id="lb-content"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Create Challenge Modal -->
+<div class="modal-overlay" id="create-modal">
+  <div class="modal-box">
+    <div class="modal-title">🏅 Create Challenge</div>
+    <div class="form-group"><label class="form-label">Name</label><input class="form-control" id="c-name" placeholder="e.g. Most Workouts This Week"/></div>
+    <div class="form-group"><label class="form-label">Description</label><input class="form-control" id="c-desc" placeholder="Optional details…"/></div>
+    <div class="grid-2">
+      <div class="form-group"><label class="form-label">Start Date</label><input class="form-control" type="date" id="c-start"/></div>
+      <div class="form-group"><label class="form-label">End Date</label><input class="form-control" type="date" id="c-end"/></div>
+    </div>
+    <div class="grid-2">
+      <div class="form-group"><label class="form-label">Goal Type</label>
+        <select class="form-control" id="c-goal-type">
+          <option value="workout">Workout completions</option>
+          <option value="meal">Meals logged</option>
+          <option value="both">Workouts + Meals</option>
+        </select></div>
+      <div class="form-group"><label class="form-label">Goal Value</label><input class="form-control" type="number" id="c-goal-val" value="10" min="1"/></div>
+    </div>
+    <div class="flex-center gap-1 mb-3">
+      <input type="checkbox" id="c-public" checked style="accent-color:var(--accent)"/>
+      <label for="c-public" class="text-sm">Public challenge (visible to all)</label>
+    </div>
+    <div style="display:flex;gap:.75rem;">
+      <button class="btn btn-primary" onclick="createChallenge()">Create</button>
+      <button class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/pages/challenges.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}FitLog — Statistics{% endblock %}
+{% block head %}
+<link rel="stylesheet" href="{{ url_for(\'static\', filename=\'css/pages/stats.css') }}">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+{% endblock %}
+{% block content %}
+
+<h1 class="font-syne fw-800 mb-1" style="font-size:1.7rem;letter-spacing:-0.5px;">Statistics</h1>
+<p class="text-muted text-sm mb-3">Your fitness journey at a glance — last 30 days.</p>
+
+<!-- Summary Cards -->
+<div class="summary-grid" id="summary-grid">
+  <div class="sum-card"><div class="sum-val" id="s-avg-cal">—</div><div class="sum-lbl">Avg Daily Calories</div></div>
+  <div class="sum-card"><div class="sum-val" id="s-workouts">—</div><div class="sum-lbl">Workouts (30d)</div></div>
+  <div class="sum-card"><div class="sum-val" id="s-meal-streak">—</div><div class="sum-lbl">Max Meal Streak</div></div>
+  <div class="sum-card"><div class="sum-val" id="s-workout-streak">—</div><div class="sum-lbl">Max Workout Streak</div></div>
+</div>
+
+<div class="stats-grid">
+  <!-- Calorie Line Chart -->
+  <div class="chart-card" style="grid-column:1/-1;">
+    <div class="chart-title">📈 Calorie Intake vs Target — Last 30 Days</div>
+    <div class="chart-wrap"><canvas id="calChart"></canvas></div>
+  </div>
+
+  <!-- Workout Bar Chart -->
+  <div class="chart-card">
+    <div class="chart-title">🏋️ Weekly Workout Completions</div>
+    <div class="chart-wrap"><canvas id="workoutChart"></canvas></div>
+  </div>
+
+  <!-- Goal Progress -->
+  <div class="chart-card">
+    <div class="chart-title">🎯 Goal Progress</div>
+    <div id="goal-content">
+      <div class="loading-state"><div class="spinner"></div> Loading…</div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/pages/stats.js') }}"></script>
+{% endblock %}

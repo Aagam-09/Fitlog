@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/pages/community.css') }}">
+{% endblock %}
+{% block title %}FitLog — Community{% endblock %}
+{% block content %}
+
+<div class="flex-between mb-3">
+  <div>
+    <h1 class="font-syne fw-800 mb-1" style="font-size:1.7rem;letter-spacing:-0.5px;">Community Feed</h1>
+    <p class="text-muted text-sm">Activity from you and your friends.</p>
+  </div>
+  <button class="btn btn-secondary btn-sm" onclick="loadFeed()">↻ Refresh</button>
+</div>
+
+<div class="activity-icons">
+  <button class="act-btn active" data-filter="all" onclick="setFilter('all',this)">📋 All</button>
+  <button class="act-btn" data-filter="meal" onclick="setFilter('meal',this)">🍽 Meals</button>
+  <button class="act-btn" data-filter="workout" onclick="setFilter('workout',this)">💪 Workouts</button>
+  <button class="act-btn" data-filter="badge" onclick="setFilter('badge',this)">🏆 Badges</button>
+  <button class="act-btn" data-filter="level_up" onclick="setFilter('level_up',this)">⭐ Level Ups</button>
+  <button class="act-btn" data-filter="challenge" onclick="setFilter('challenge',this)">🏅 Challenges</button>
+</div>
+
+<div id="feed-list">
+  <div class="loading-state"><div class="spinner"></div> Loading feed…</div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/pages/community.js') }}"></script>
+{% endblock %}

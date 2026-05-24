@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/pages/friends.css') }}">
+{% endblock %}
+{% block title %}FitLog — Friends{% endblock %}
+{% block content %}
+
+<h1 class="font-syne fw-800 mb-1" style="font-size:1.7rem;letter-spacing:-0.5px;">Friends</h1>
+<p class="text-muted text-sm mb-3">Connect with others to share achievements and compete.</p>
+
+<div class="friends-grid">
+  <!-- Search & Requests -->
+  <div>
+    <div class="card mb-2">
+      <div class="card-title">🔍 Find People</div>
+      <div class="input-row flex-center gap-1">
+        <input class="form-control" type="text" id="search-input" placeholder="Search by name or email…" oninput="searchUsers()"/>
+      </div>
+      <div id="search-results" class="mt-2"></div>
+    </div>
+
+
+    <!-- Friend Suggestions -->
+    <div class="card mt-2">
+      <div class="card-title">💡 People You May Know</div>
+      <div id="suggestions-list"><div class="loading-state"><div class="spinner"></div></div></div>
+    </div>
+    <div class="card mt-2">
+      <div class="card-title">📬 Pending Requests</div>
+      <div id="pending-list"><div class="loading-state"><div class="spinner"></div></div></div>
+    </div>
+  </div>
+
+  <!-- Friends List -->
+  <div>
+    <div class="card">
+      <div class="flex-between mb-2">
+        <div class="card-title" style="margin-bottom:0;">👥 My Friends</div>
+        <span class="text-xs text-muted" id="friends-count">—</span>
+      </div>
+      <div id="friends-list"><div class="loading-state"><div class="spinner"></div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- Competitive Events -->
+<div class="card mt-3">
+  <div class="flex-between mb-2">
+    <div class="card-title" style="margin-bottom:0;">🏆 Competitive Edge — You Beat These Friends!</div>
+    <span class="badge badge-orange" id="comp-badge" style="display:none">New!</span>
+  </div>
+  <div id="comp-list"><div class="loading-state"><div class="spinner"></div></div></div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/pages/friends.js') }}"></script>
+{% endblock %}

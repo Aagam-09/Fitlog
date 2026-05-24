@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/pages/chat.css') }}">
+{% endblock %}
+{% block title %}FitLog — Chat{% endblock %}
+{% block content %}
+
+<div class="chat-layout">
+  <!-- Sidebar: Friends List -->
+  <div class="chat-sidebar">
+    <div class="chat-sidebar-header">💬 Messages</div>
+    <div id="friends-sidebar">
+      <div class="loading-state" style="padding:1rem;"><div class="spinner"></div></div>
+    </div>
+  </div>
+
+  <!-- Main Chat Area -->
+  <div class="chat-main" id="chat-main">
+    <div class="empty-chat">
+      <div style="font-size:2.5rem;margin-bottom:0.75rem;">💬</div>
+      <div>Select a friend to start chatting</div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/pages/chat.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,16 @@
+/* FitLog — profile.css */
+
+.profile-grid { display:grid; grid-template-columns:1fr 320px; gap:1.5rem; align-items:start; }
+  .badge-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:0.75rem; }
+  .badge-item { background:var(--surface2); border:1px solid var(--border); border-radius:10px; padding:0.75rem; text-align:center; }
+  .badge-item.earned { border-color:var(--accent); background:var(--accent-dim); }
+  .badge-item .bi { font-size:1.5rem; margin-bottom:0.3rem; }
+  .badge-item .bn { font-size:0.78rem; font-weight:600; }
+  .badge-item.locked { opacity:0.4; }
+  .streak-display { display:flex; gap:1rem; flex-wrap:wrap; }
+  .streak-box { background:var(--surface2); border:1px solid var(--border); border-radius:10px; padding:1rem 1.25rem; text-align:center; flex:1; min-width:100px; }
+  .streak-val { font-family:'Syne',sans-serif; font-weight:800; font-size:1.8rem; color:var(--accent); }
+  .streak-lbl { font-size:0.75rem; color:var(--muted); text-transform:uppercase; letter-spacing:.08em; }
+  .level-big { background:linear-gradient(135deg,var(--accent),var(--accent3)); border-radius:14px; padding:1.5rem; color:#0a0c0f; margin-bottom:1rem; }
+  @media(max-width:900px){.profile-grid{grid-template-columns:1fr;}.badge-grid{grid-template-columns:repeat(3,1fr);}}
+  @media(max-width:500px){.badge-grid{grid-template-columns:repeat(2,1fr);}}
